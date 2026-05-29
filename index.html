@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3E Conversion Apply Insights and Engagement (Demo)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="loading-overlay" aria-busy="true" aria-live="polite">
+    <div class="loader-content">
+      <div class="loader-brand">3E</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+      <div class="loader-text">Loading dashboard&hellip;</div>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="site-header-bar">
+      <div class="brand-lockup">
+        <div class="brand-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-block">
+          <h1 class="brand-title">3E Conversion Apply Insights and Engagement <span class="demo-badge-header">Demo</span></h1>
+          <p class="brand-year" id="dash-year-label">All years</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="filter-popover-overlay" class="filter-popover-overlay hidden" tabindex="-1" aria-hidden="true"></div>
+  <aside id="filter-popover" class="filter-popover hidden" role="dialog" aria-modal="true" aria-labelledby="filter-popover-title">
+    <div class="filter-popover-inner">
+      <div class="filter-popover-head">
+        <h2 id="filter-popover-title">Engagement level</h2>
+        <button type="button" id="btn-close-filters" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div class="filter-popover-body">
+        <div class="filter-col-head">
+          <span class="filter-col-title">Select levels</span>
+          <label class="select-all-inline"><input type="checkbox" id="engagement-select-all" checked> All</label>
+        </div>
+        <div class="filter-scroll" id="filter-engagement"></div>
+      </div>
+      <div class="filter-popover-foot">
+        <button type="button" id="btn-reset-filters-popover" class="btn-reset-foot">Reset all filters</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="dashboard">
+    <section class="filters-panel card" aria-labelledby="filters-heading">
+      <div class="filters-panel-top">
+        <h2 id="filters-heading" class="filters-title">Filters</h2>
+        <div class="filters-actions">
+          <button type="button" id="btn-apply-filters" class="btn-primary">Apply</button>
+          <button type="button" id="btn-reset-filters" class="btn-dark">Reset</button>
+        </div>
+      </div>
+      <div class="filters-grid">
+        <div class="field client-search-field">
+          <label class="field-label" for="filter-client-input">Client</label>
+          <div class="client-search" id="client-search">
+            <input
+              type="search"
+              id="filter-client-input"
+              class="field-input client-search-input"
+              placeholder="Search clients (PARTITION)…"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="client-search-list"
+              aria-autocomplete="list"
+            >
+            <input type="hidden" id="filter-client" value="">
+            <button type="button" id="btn-client-clear" class="client-search-clear hidden" aria-label="Clear client">&times;</button>
+            <ul id="client-search-list" class="client-search-list hidden" role="listbox" aria-label="Clients"></ul>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field-label">Campaign year</span>
+          <select id="filter-year" class="field-input" title="Campaign year">
+            <option value="">All years</option>
+          </select>
+        </label>
+        <div class="field field--wide">
+          <span class="field-label">Source</span>
+          <div class="pill-scroll" id="pill-source"></div>
+        </div>
+        <div class="field field--wide">
+          <span class="field-label">Segment</span>
+          <div class="pill-scroll" id="pill-segment"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">Engagement</span>
+          <button type="button" id="btn-filter-panel" class="field-input field-input--btn" aria-expanded="false" aria-controls="filter-popover">
+            Choose levels
+          </button>
+        </div>
+      </div>
+      <p class="filter-scope" id="header-filter-note"></p>
+    </section>
+
+    <main id="content">
+
+      <section class="section-block section-block--compact" aria-labelledby="metrics-heading">
+        <div class="section-head section-head--inline">
+          <h2 id="metrics-heading" class="section-title">Engagement &amp; conversion</h2>
+          <p class="section-desc">Universe, goals, engaged students, and funnel KPIs</p>
+        </div>
+        <div class="metrics-row">
+
+        <article class="card card-kpi card-kpi--universe card-accent-top">
+          <div class="card-kpi-head">
+            <h3 class="card-kpi-label">Total students</h3>
+            <span class="data-src-pill data-src-pill--demo" id="data-src-kpi-total" aria-label="Data source"></span>
+          </div>
+          <p class="card-kpi-value card-kpi-value--xl" id="kpi-total">0</p>
+          <p class="card-kpi-meta">Universe</p>
+        </article>
+
+        <article class="card card-gauge-hero card-accent-top card-accent-top--strong">
+          <div class="card-kpi-head">
+            <h3 class="card-kpi-label">Engagement vs goal</h3>
+            <span class="data-src-pill data-src-pill--demo" id="data-src-panel-eng-hero" aria-label="Data source"></span>
+          </div>
+          <p class="gauge-hero-goal">Goal <strong id="engagement-goal-label">40</strong>%</p>
+          <div class="gauge-hero-canvas-wrap">
+            <canvas id="chart-gauge-hero" aria-label="Engagement rate gauge"></canvas>
+          </div>
+          <p class="gauge-hero-value" id="gauge-val-hero">0%</p>
+        </article>
+
+        <article class="card card-kpi card-kpi--engaged card-accent-top">
+          <div class="card-kpi-head">
+            <h3 class="card-kpi-label">Engaged students</h3>
+            <span class="data-src-pill data-src-pill--demo" id="data-src-kpi-engaged" aria-label="Data source"></span>
+          </div>
+          <p class="card-kpi-value" id="kpi-engaged">0</p>
+          <p class="card-kpi-meta" id="kpi-engaged-sub">Score ≥ 3</p>
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--goal" id="kpi-engaged-bar"></div>
+            </div>
+            <p class="progress-label">
+              <span id="kpi-engaged-pct">0</span>% of universe · goal <span id="kpi-engaged-goal-label">40</span>%
+            </p>
+          </div>
+        </article>
+
+          <article class="card card-conv card-accent-top">
+            <div class="card-kpi-head">
+              <h3 class="card-kpi-label">MQLs</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-kpi-mqls" aria-label="Data source"></span>
+            </div>
+            <p class="card-kpi-value" id="kpi-mqls">0</p>
+            <p class="card-kpi-meta" id="kpi-mqls-sub">Score ≥ 12</p>
+          </article>
+          <article class="card card-conv card-accent-top">
+            <div class="card-kpi-head">
+              <h3 class="card-kpi-label">Applications submitted</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-kpi-apps" aria-label="Data source"></span>
+            </div>
+            <p class="card-kpi-value" id="kpi-apps">0</p>
+            <p class="card-kpi-meta" id="kpi-apps-sub">Enrollment metrics</p>
+          </article>
+          <article class="card card-conv card-conv--accent card-accent-top card-accent-top--strong">
+            <div class="card-kpi-head">
+              <h3 class="card-kpi-label">Net deposits</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-kpi-deposits" aria-label="Data source"></span>
+            </div>
+            <p class="card-kpi-value" id="kpi-deposits">0</p>
+            <p class="card-kpi-meta" id="kpi-deposits-sub">Enrollment metrics</p>
+            <div class="progress-wrap progress-wrap--tight" aria-hidden="true">
+              <div class="progress-track progress-track--ok">
+                <div class="progress-fill progress-fill--ok" id="kpi-deposits-bar"></div>
+              </div>
+              <p class="card-kpi-meta card-kpi-status" id="kpi-deposits-status">On track</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block section-block--compact" aria-labelledby="engagement-tiers-heading">
+        <div class="section-head section-head--inline">
+          <h2 id="engagement-tiers-heading" class="section-title">Engagement tiers &amp; scores</h2>
+          <p class="section-desc">Tier goals · score buckets</p>
+        </div>
+        <div class="engagement-band">
+        <div class="card card-tier-gauges">
+          <div class="card-head">
+            <h2 class="card-title">Engagement tiers</h2>
+            <span class="data-src-pill data-src-pill--demo" id="data-src-panel-eng-goals" aria-label="Data source"></span>
+          </div>
+          <div class="tier-gauges">
+            <div class="gauge-tile">
+              <p class="gauge-tile-title">Started engagement</p>
+              <p class="gauge-tile-sub">Goal <span id="goal-started-val">29</span>%</p>
+              <div class="gauge-tile-canvas"><canvas id="chart-gauge-started"></canvas></div>
+              <p class="gauge-tile-value" id="gauge-val-started">0%</p>
+            </div>
+            <div class="gauge-tile">
+              <p class="gauge-tile-title">Engaged</p>
+              <p class="gauge-tile-sub">Goal <span id="goal-engaged-val">10</span>%</p>
+              <div class="gauge-tile-canvas"><canvas id="chart-gauge-engaged"></canvas></div>
+              <p class="gauge-tile-value" id="gauge-val-engaged">0%</p>
+            </div>
+            <div class="gauge-tile">
+              <p class="gauge-tile-title">Highly engaged</p>
+              <p class="gauge-tile-sub">Goal <span id="goal-highly-val">1</span>%</p>
+              <div class="gauge-tile-canvas"><canvas id="chart-gauge-highly"></canvas></div>
+              <p class="gauge-tile-value" id="gauge-val-highly">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-score">
+          <div class="card-head">
+            <h2 class="card-title">Score distribution</h2>
+            <span class="data-src-pill data-src-pill--demo" id="data-src-panel-eng-levels" aria-label="Data source"></span>
+          </div>
+          <p class="card-hint card-hint--tight">Score buckets by engagement level</p>
+          <div class="tier-tabs" role="tablist" aria-label="Engagement level">
+            <button type="button" class="tier-tab active" role="tab" aria-selected="true" data-tier-tab="all">All levels</button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="Unknown Engagement">Unknown</button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="Started Engagement">Started</button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="Engaged">Engaged</button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="Highly Engaged">Highly engaged</button>
+          </div>
+          <div class="chart-wrap chart-wrap-subgroups" role="tabpanel">
+            <canvas id="chart-engagement-levels"></canvas>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="section-block section-block--compact" aria-labelledby="analytics-heading">
+        <div class="section-head section-head--inline">
+          <h2 id="analytics-heading" class="section-title">Student insights</h2>
+          <p class="section-desc">Profile, geography, majors &amp; FAFSA</p>
+        </div>
+        <div class="analytics-grid">
+          <div class="card card-chart card-chart--donut">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">Markets</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-markets" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-donut"><canvas id="chart-markets"></canvas></div>
+          </div>
+          <div class="card card-chart">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">Gender</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-gender" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="chart-gender"></canvas></div>
+          </div>
+          <div class="card card-chart">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">Top 10 states</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-states" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-states"><canvas id="chart-states"></canvas></div>
+          </div>
+          <div class="card card-chart">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">FAFSA by stage</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-fafsa" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-fafsa"><canvas id="chart-fafsa"></canvas></div>
+          </div>
+          <div class="card card-geo-map card-geo-map--wide">
+            <div class="card-head card-head--wrap card-head--tight">
+              <h3 class="card-title">Students by state</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-map" aria-label="Data source"></span>
+              <div class="map-tabs" role="tablist" aria-label="Map view">
+                <button type="button" class="map-tab active" data-map="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="map-tab" data-map="engaged" role="tab" aria-selected="false">Highly engaged</button>
+                <button type="button" class="map-tab" data-map="visited" role="tab" aria-selected="false">Visited</button>
+              </div>
+            </div>
+            <div id="map-container-main" class="map-stage"></div>
+            <div id="map-legend-main" class="map-legend"></div>
+          </div>
+          <div class="card card-chart card-chart--major">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">First major</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-major1" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-major"><canvas id="chart-major-first"></canvas></div>
+          </div>
+          <div class="card card-chart card-chart--major">
+            <div class="card-head card-head--tight">
+              <h3 class="card-title">Second major</h3>
+              <span class="data-src-pill data-src-pill--demo" id="data-src-panel-major2" aria-label="Data source"></span>
+            </div>
+            <div class="chart-wrap chart-wrap-major"><canvas id="chart-major-second"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer">
+        <span class="footer-hint">Charts support Domo drill paths when wired.</span>
+        <span class="footer-meta">Dashboard last updated · <span id="footer-date"></span></span>
+      </footer>
+
+    </main>
+  </div>
+
+  <div id="demo-badge" class="hidden" aria-live="polite">Layout preview — demo data</div>
+
+  <div id="filter-source" class="hidden" aria-hidden="true"></div>
+  <div id="filter-segment" class="hidden" aria-hidden="true"></div>
+  <input type="checkbox" id="source-select-all" class="hidden" checked aria-hidden="true">
+  <input type="checkbox" id="segment-select-all" class="hidden" checked aria-hidden="true">
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
